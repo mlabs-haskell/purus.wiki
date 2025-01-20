@@ -21,7 +21,7 @@ A Project Directory is the "top-level" compilation unit for Purus, and consists 
 
 Purus only supports building Plutus scripts (the build system will support external libraries, but libraries are distributed as modified PureScript CoreFn modules, not as Plutus binaries). In order to indicate to the compiler which PureScript function you wish to compile to a PlutusScript, your Project Directory _MUST_ contain exactly on module named `Main`, and that module _must_ contain a function named `main`.  
 
-Unlike Haskell or PureScript, the `main` function can have any type. All of the following are valid `main` function types: 
+Unlike Haskell or PureScript, the `main` function can have almost any type (See notes in the Language section of this wiki for an explanation of the exceptions). All of the following are valid `main` function types: 
 
 ```purescript
 main :: Int 
