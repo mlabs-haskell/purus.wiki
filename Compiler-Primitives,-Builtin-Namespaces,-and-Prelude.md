@@ -153,6 +153,10 @@ data Tuple3 a b c = Tuple3 a b c
 
 and so on. Users can make use of these types directly, and there is nothing particularly special about them (other than the fact that Purus supports them by default out the box, whereas PureScript does not). 
 
+### Ledger Types 
+
+Plutus ledger types are defined internally and exposed as part of the `Prim` namespace. They can be examined [here](https://github.com/mlabs-haskell/purus/wiki/Ledger-Type-Declarations%60)
+
 ### "Magical" Functions
  
 In addition to these primitive types, Purus implicitly imports (both qualified as `Prim` and unqualified) a variety of helper functions under the `Prim` namespace. Of primary importance to users are the "magical" functions, which are neither Builtin functions defined in Plutus nor PureScript functions that could be defined in a PureScript source file. Those functions are: 
@@ -170,7 +174,14 @@ But you cannot match on the constructor to get out the inner function - think of
 
 ### The Prelude 
 
-Purus also contains a host of helper functions for writing Plutus programs under the `Prim` namespace. 
+Purus also contains a host of helper functions and types for writing Plutus programs under the `Prim` namespace. While these functions are not truly primitive (i.e. they have definitions in a PureScript source file), a bug/limitation of the Haskell compiler means that we cannot place all of the declarations in a _single_ module. 
+
+While we intend to generate ergonomic documentation for these modules, we need to work out a few kinks first. In the meantime, you can observe the contents of the Prelude in these three source files: 
+  - https://github.com/mlabs-haskell/purus/blob/master/tests/purus/passing/prelude/Prelude.purs
+  - https://github.com/mlabs-haskell/purus/blob/master/tests/purus/passing/prelude/Prelude2.purs 
+  - https://github.com/mlabs-haskell/purus/blob/master/tests/purus/passing/prelude/Prelude3.purs
+
+Again, **PLEASE NOTE THAT THESE MODULES GET COMBINED AND BUNDLED INTO THE `Prim` NAMESPACE**. They should be imported implicitly in every Purus module in both the unqualified and qualified form.
 
 
-
+ 
