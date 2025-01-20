@@ -1,3 +1,5 @@
+TODO: Format the declarations better 
+
 This file contains a pretty-printed representation of ledger type declarations, which are built into the compiler at a "deep" level and cannot be observed in a PureScript source file (and likely will not work with the documentation generator). 
 
 Every declaration here is imported with `Prim`, i.e., implicitly (both qualified an unqualified) into every module compiled by Purus. 
