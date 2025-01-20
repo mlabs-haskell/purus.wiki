@@ -33,7 +33,7 @@ However, there is a significant difference between vanilla PureScript and Purus:
 
 Briefly, the reason for this is that records are translated into tuples during UPLC compilation. For example, the non-polymorphic record `{foo :: Int, bar :: Bool}` will be translated into a `Tuple2 Int Bool`. In order to support accessors for record fields (e.g. `x.foo`), it is necessary that _the types of all fields are known at compile time_ - if they aren't known, we cannot determine which tuple index corresponds to the record labels (`foo/bar` here). This is unproblematic for records with a static and known type, such as the previous example. But this restriction poses a problem for polymorphic records appearing in function signatures, since the structure of the "rest of the row" variable (`r` in the example above) is not known until that function is applied. 
 
-In practice, users do not need to understand this restriction, and following the rule: **MAKE SURE YOUR MAIN FUNCTION DOES NOT HAVE ANY POLYMORPHIC/OPEN RECORDS** will be sufficient to satisfy the requirement. 
+In practice, users do not need to understand this restriction, and following the rule: **MAKE SURE YOUR MAIN FUNCTION DOES NOT HAVE ANY POLYMORPHIC/OPEN RECORDS IN ITS TYPE SIGNATURE** will be sufficient to satisfy the requirement. 
 
 ## No `foreign import`s 
 
